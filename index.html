@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>حاسبة معدل BMC</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f4f7f6; display: flex; justify-content: center; padding: 20px; }
+        .card { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 100%; max-width: 400px; }
+        h2 { text-align: center; color: #2c3e50; }
+        .input-group { margin-bottom: 15px; }
+        select, button { width: 100%; padding: 12px; margin-top: 5px; border-radius: 8px; border: 1px solid #ddd; font-size: 16px; }
+        button { background-color: #27ae60; color: white; border: none; cursor: pointer; font-weight: bold; }
+        button:hover { background-color: #219150; }
+        #result { margin-top: 20px; text-align: center; font-size: 1.2em; font-weight: bold; color: #2c3e50; padding: 10px; background: #e8f5e9; border-radius: 8px; display: none; }
+        .remove-btn { color: red; cursor: pointer; float: left; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>حاسبة معدل BMC</h2>
+    <div id="subjects-container">
+        <div class="input-group">
+            <label>المادة 1:</label>
+            <select class="grade-input">
+                <option value="100">A1 (100)</option>
+                <option value="95">A2 (95)</option>
+                <option value="90">B1 (90)</option>
+                <option value="85">B2 (85)</option>
+                <option value="80">C1 (80)</option>
+                <option value="70">C2 (70)</option>
+                <option value="60">أقل من C2 (60)</option>
+            </select>
+        </div>
+    </div>
+    
+    <button onclick="addSubject()" style="background-color: #3498db; margin-bottom: 10px;">+ إضافة مادة</button>
+    <button onclick="calculateGPA()">احسب المعدل النهائي</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+    let subjectCount = 1;
+
+    function addSubject() {
+        subjectCount++;
+        const container = document.getElementById('subjects-container');
+        const div = document.createElement('div');
+        div.className = 'input-group';
+        div.innerHTML = `
+            <label>المادة ${subjectCount}:</label> <span class="remove-btn" onclick="this.parentElement.remove()">حذف</span>
+            <select class="grade-input">
+                <option value="100">A1 (100)</option>
+                <option value="95">A2 (95)</option>
+                <option value="90">B1 (90)</option>
+                <option value="85">B2 (85)</option>
+                <option value="80">C1 (80)</option>
+                <option value="70">C2 (70)</option>
+                <option value="60">أقل من C2 (60)</option>
+            </select>
+        `;
+        container.appendChild(div);
+    }
+
+    function calculateGPA() {
+        const grades = document.querySelectorAll('.grade-input');
+        let total = 0;
+        grades.forEach(select => {
+            total += parseInt(select.value);
+        });
+        const average = (total / grades.length).toFixed(2);
+        const resultDiv = document.getElementById('result');
+        resultDiv.style.display = 'block';
+        resultDiv.innerHTML = `المعدل النهائي: ${average}%`;
+    }
+</script>
+
+</body>
+</html>
